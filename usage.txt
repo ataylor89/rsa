@@ -1,0 +1,163 @@
+Example usage
+=============
+
+Introduction
+------------
+
+The files keygen.py, encrypt.py, and decrypt.py are used by the user.
+The other files are helper files.
+
+Usage of keygen.py, encrypt.py, and decrypt.py
+----------------------------------------------
+
+Example 1:
+
+    # cd to the src directory
+    % cd ~/Github/rsa/src
+
+    # Bring up the help menu
+    % python keygen.py -h
+    usage: keygen.py [-h] [-kl KEYLENGTH] [-lb LOWERBOUND] [-ub UPPERBOUND] [-o OUTPUTFILE] [-v]
+
+    Generate a RSA key
+
+    options:
+      -h, --help            show this help message and exit
+      -kl, --keylength KEYLENGTH
+      -lb, --lowerbound LOWERBOUND
+      -ub, --upperbound UPPERBOUND
+      -o, --outputfile OUTPUTFILE
+      -v, --verbose
+
+    # Generate an RSA key, use default settings, enable verbose mode
+    % python keygen.py -v
+    p = 5279, q = 7793
+    n = 41139247
+    ϕ(n) = 41126176
+    d = 41139265
+    e = 23467905
+    Adding key (n=41139247, e=23467905, d=41139265)
+    p = 9349, q = 1667
+    n = 15584783
+    ϕ(n) = 15573768
+    d = 15585041
+    e = 3022745
+    Adding key (n=15584783, e=3022745, d=15585041)
+    p = 5651, q = 4663
+    n = 26350613
+    ϕ(n) = 26340300
+    d = 26350831
+    e = 11875771
+    Adding key (n=26350613, e=11875771, d=26350831)
+    Generated key.txt in 1.6700990200042725 seconds
+
+    # Encrypt a message using the RSA key that we just created
+    % python encrypt.py "hello world today is friday" 
+    AJUdQrwf8QEKmoUAsGb8vX3fAOmK7QH9TDe9fd8BX7eIALBm/DImogDpiu0AnWHkvX3fAIZ0VQFNhXjNBH4A6YrtAb7I+7LhbgDpiu0AHJfmyF7WAXLiMQAUEdV3IRcATEW3
+
+    # Encrypt a message, using the same RSA key, and write to cipher.txt
+    % python encrypt.py "hello world today is friday" -o cipher.txt
+
+    # Inspect cipher.txt
+    % cat cipher.txt
+    AJUdQrwf8QEKmoUAsGb8vX3fAOmK7QH9TDe9fd8BX7eIALBm/DImogDpiu0AnWHkvX3fAIZ0VQFNhXjNBH4A6YrtAb7I+7LhbgDpiu0AHJfmyF7WAXLiMQAUEdV3IRcATEW3
+
+    # Decrypt cipher.txt
+    % python decrypt.py -i cipher.txt
+    hello world today is friday
+
+Example 2:
+
+    # Generate an RSA key of length 5
+    # (That is, the key contains 5 (n, e, d) tuples)
+    # Choose primes p and q that fall between 10,000 and 20,000
+    # Save the key that we generate to key2.txt
+    # Enable verbose mode
+    % python keygen.py -kl 5 -lb 1e4 -ub 2e4 -o key2.txt -v
+    p = 13789, q = 11261
+    n = 155277929
+    ϕ(n) = 155252880
+    d = 155278219
+    e = 88045459
+    Adding key (n=155277929, e=88045459, d=155278219)
+    p = 11113, q = 11549
+    n = 128344037
+    ϕ(n) = 128321376
+    d = 128344261
+    e = 104569165
+    Adding key (n=128344037, e=104569165, d=128344261)
+    p = 13099, q = 16493
+    n = 216041807
+    ϕ(n) = 216012216
+    d = 216041857
+    e = 150613153
+    Adding key (n=216041807, e=150613153, d=216041857)
+    p = 16519, q = 13879
+    n = 229267201
+    ϕ(n) = 229236804
+    d = 229267477
+    e = 212996737
+    Adding key (n=229267201, e=212996737, d=229267477)
+    p = 19429, q = 14983
+    n = 291104707
+    ϕ(n) = 291070296
+    d = 291104879
+    e = 244762319
+    Adding key (n=291104707, e=244762319, d=291104879)
+    Generated key2.txt in 33.926862716674805 seconds
+
+    # Encrypt a message using the RSA key that we created
+    % python encrypt.py "hello world today is friday" -k key2.txt
+    A3LN7AbBvVgAgVdDDKgaQxB861UAJkAzAvpfDwMEfRcHMkLPC5G5igiIjrwDGY2vBv1v8ACU3xEKEgw6A52h2wAKUrIG28AxDKVqvwfrN8IAJkAzBq7WVgzbQkAMpWq/ChIMOgOdodsAClKy
+
+    # Encrypt a message, using the same RSA key, and write to cipher2.txt
+    % python encrypt.py "hello world today is friday" -k key2.txt -o cipher2.txt
+
+    # Inspect cipher2.txt
+    % cat cipher2.txt
+    A3LN7AbBvVgAgVdDDKgaQxB861UAJkAzAvpfDwMEfRcHMkLPC5G5igiIjrwDGY2vBv1v8ACU3xEKEgw6A52h2wAKUrIG28AxDKVqvwfrN8IAJkAzBq7WVgzbQkAMpWq/ChIMOgOdodsAClKy
+
+    # Decrypt cipher2.txt
+    % python decrypt.py -i cipher2.txt -k key2.txt
+    hello world today is friday
+
+Notes
+-----
+* p and q are two large prime numbers that satisfy the following conditions:
+*   p and q are randomly chosen and distinct
+*   p and q are somewhere between a lower bound and an upper bound
+* n is defined as n = p * q
+*   n is often called the modulus
+*   n is a semiprime, the product of two prime numbers
+* d is a large, random integer that is relatively prime to (p-1)(q-1)
+*   Note that ϕ(n) = (p-1)(q-1), where ϕ is Euler's totient function
+*   Two integers are relatively prime if their greatest common divisor is 1
+*   d is often called the decryption exponent
+* e is the multiplicative inverse of d modulo (p-1)(q-1)
+*   e is often called the encryption exponent
+* The encryption function E(m) is defined as E(m) = m^e (mod n)
+*   m is the code point of a Unicode character (e.g. 97 is the code point for 'a')
+* The decryption function D(c) is defined as D(c) = c^d (mod n)
+*   c is the output of the encryption function
+*   D(c) = m and E(m) = c
+* We can use Euler's totient theorem to prove that D(E(M)) = M and E(D(C)) = C
+* This means that E(M) and D(C) are inverses and we can use them for cryptography
+* A public key is a list of (n, e) tuples
+*   We share our public key with a trusted party
+*   But we also keep our public key as secret as possible
+*   The trusted party shares their public key with us
+*   This is called an RSA handshake or a public key exchange
+*   The trusted party uses our public key to encrypt the messages they send us
+*   We use the trusted party's public key to encrypt messages we send them
+* A private key is a list of (n, d) tuples
+*   We do not share our private key with anyone
+*   We use our private key to decrypt messages that we receive from a trusted party
+*   The trusted party uses their private key to decrypt messages that they receive
+* Example:
+*   Alex and Bob both have their own public key and private key
+*   Alex shares his public key with Bob
+*   Bob shares his public key with Alex
+*   Alex uses Bob's public key to encrypt a message, and sends the message to Bob
+*   Bob uses his private key to decrypt the message he received from Alex
+*   Bob uses Alex's public key to encrypt a message, and sends the message to Alex
+*   Alex uses his private key to decrypt the message he received from Bob
