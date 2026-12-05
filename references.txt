@@ -1,0 +1,4 @@
+References
+==========
+
+A Method for Obtaining Digital Signatures and Public-Key Cryptosystems (1978) by R.L. Rivest, A. Shamir, and L. Adleman
